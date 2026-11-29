@@ -30,14 +30,20 @@ for(const [term,item] of byTerm){
  const triple=bank.questions.filter(q=>q.keyword===term);
  if(triple.length!==3){errors.push('Triple missing '+term);continue;}
  const [a,b,c]=triple;
- a.prompt='Which term describes '+item[2].replace(/^the /i,'the ')+ '?';
+ if(a.prompt.startsWith('Which course term most accurately matches')){
+  const proposed='Which term describes '+item[2]+'?';
+  if(!a.choices.some(x=>normalized(x).length>=7&&normalized(proposed).includes(normalized(x))))a.prompt=proposed;
+ }
  // Natural scenario writing, without the repetitive classroom filler phrase.
- b.prompt=sentence(item[3])+'. Which condition, finding or concept is best supported?';
+ if(b.prompt.startsWith('A patient or clinical context is described')){
+  const proposed=sentence(item[3])+'. Which condition, finding or concept is best supported?';
+  if(!b.choices.some(x=>normalized(x).length>=7&&normalized(proposed).includes(normalized(x))))b.prompt=proposed;
+ }
  // Keep the source cue distinct from the definition.
  const sourceChoices=a.choices.filter(x=>x!==a.choices['ABCD'.indexOf(a.answer)]);
- const diffCandidates=bank.questions.filter(q=>q.keyword!==term&&q.id.endsWith('-1')&&q.choices.includes(q.keyword)).map(q=>q.keyword);
+ const diffCandidates=bank.questions.filter(q=>q.keyword!==term&&q.id.endsWith('-1')&&q.choices.includes(q.keyword)&&byTerm.get(q.keyword)?.[1]===item[1]).map(q=>q.keyword);
  const currentSet=new Set(sourceChoices);
- const candidates=[...bank.questions.filter(q=>q.id.endsWith('-1')&&q.keyword!==term).map(q=>q.keyword)];
+ const candidates=[...new Set(diffCandidates)];
  let replacement=null;
  for(const label of candidates){
   if(label===term||currentSet.has(label)||b.choices.includes(label))continue;
@@ -67,7 +73,7 @@ for(const [term,item] of byTerm){
  'Which physiological effect or clinical implication best fits '+term+'?';
  const override=editMap.get(term);
  if(override){
-  const [prompt,correct,wrong,why]=override;
+  const [,prompt,correct,wrong,why]=override;
   if(wrong.length!==3||new Set([correct,...wrong].map(normalized)).size!==4){errors.push('Curated choices invalid '+term);continue;}
   c.prompt=prompt;
   const key='ABCD'.indexOf(c.answer);
