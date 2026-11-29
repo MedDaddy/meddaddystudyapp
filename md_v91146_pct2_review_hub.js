@@ -83,6 +83,15 @@ function open(){
  render();page.scrollIntoView?.({block:'start'});
 }
 card.querySelector('#md-pct2-inst-open').onclick=open;
+const pctMenu=document.getElementById('pct2CoursePanel');
+if(pctMenu&&!document.getElementById('md-pct2-inst-main-launch')){
+ const main=document.createElement('button');
+ main.type='button';main.id='md-pct2-inst-main-launch';
+ main.textContent='📝 PCT II — Instructor Final Review (591 Questions)';
+ main.style.cssText='display:block;width:100%;margin:10px 0;padding:15px 16px;text-align:left;border:1px solid #5197a6;border-radius:12px;background:#12364c;color:#effaff;font-weight:700;cursor:pointer;min-height:48px';
+ main.onclick=open;pctMenu.appendChild(main);
+}
+
 page.querySelector('#md-pct2-inst-home').onclick=exit;
 const meta=page.querySelector('#md-pct2-inst-status'),length=page.querySelector('#md-pct2-inst-length');
 let round=0;
