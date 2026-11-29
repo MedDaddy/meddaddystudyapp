@@ -72,6 +72,11 @@ for(const [term,item] of byTerm){
  label==='TOX'?'Which toxicologic mechanism or complication best fits '+term+'?':
  'Which physiological effect or clinical implication best fits '+term+'?';
  const override=editMap.get(term);
+ if(!override){
+  const contextual=sentence(item[3])+'. Which additional clinical association or mechanism would most strongly support this interpretation?';
+  if(!c.choices.some(x=>normalized(x).length>=7&&normalized(contextual).includes(normalized(x))))
+   c.prompt=contextual;
+ }
  if(override){
   const [,prompt,correct,wrong,why]=override;
   if(wrong.length!==3||new Set([correct,...wrong].map(normalized)).size!==4){errors.push('Curated choices invalid '+term);continue;}
