@@ -63,6 +63,16 @@ for(const [term,item] of byTerm){
   entries[replacement]=''+replacement+' refers to '+byTerm.get(replacement)[2]+', not the presentation described.';
   repairedPairs++;
  }
+ if(term==='Vasopressin'&&b.choices.join('|')===a.choices.join('|')){
+  const pos=b.choices.indexOf('Progesterone');
+  if(pos<0)errors.push('Vasopressin foil not found');
+  else{
+   b.choices[pos]='Aldosterone';
+   delete b.whyWrong['Progesterone'];
+   b.whyWrong['Aldosterone']='Aldosterone conserves sodium by renal action; vasopressin/ADH directly promotes free-water retention in collecting ducts.';
+   repairedPairs++;
+  }
+ }
  // Third item should test a clinically intelligible association, rather than
  // the same fixed 'Which distinguishing association' wording for all 147.
  const label=item[1];
