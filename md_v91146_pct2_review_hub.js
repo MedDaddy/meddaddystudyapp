@@ -11,12 +11,13 @@ const base=window.MD_PCT2_FINAL_REVIEW_1144||[];
 const extra=window.MD_PCT2_FINAL_REVIEW_EXPANDED_1146;
 const words=window.MD_PCT2_REVIEW_KEYWORDS_1146;
 const editorial=window.MD_PCT2_REVIEW_EDITORIAL_91148;
+const feedbackFix=window.MD_PCT2_FEEDBACK_91152;
 const parent=document.getElementById('pct2InfectiousPage'),anchor=document.getElementById('pct2UnitSix');
 const registry=window.MD_SAFE_QUESTIONS,errors=[];
 if(!parent||!anchor)errors.push('PCT II menu not found');
 if(!(registry instanceof Map))errors.push('Original question registry not found');
 if(typeof start!=='function'||typeof show!=='function'||typeof shuffle!=='function')errors.push('Original study engine not found');
-if(base.length!==50||!extra?.ready||extra.questions.length!==100||!words?.ready||words.questions.length!==441||words.terms.length!==147||!editorial?.ready||editorial.updated!==441||editorial.curatedCount<40)
+if(base.length!==50||!extra?.ready||extra.questions.length!==100||!words?.ready||words.questions.length!==441||words.terms.length!==147||!editorial?.ready||editorial.updated!==441||editorial.curatedCount<40||!feedbackFix?.ready||feedbackFix.correctedQuestions!==3)
  errors.push('An instructor-reviewed source question bank did not load completely');
 const review=[...base,...(extra?.questions||[])],keywords=words?.questions||[],all=[...review,...keywords];
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -180,5 +181,5 @@ css.textContent=
 '@media(max-width:700px){#pct2InstructorFinalReviewPage .md-pct2-inst-tiles{grid-template-columns:1fr}#pct2InstructorFinalReviewPage .md-pct2-inst-panel{padding:15px}}';
 document.head.appendChild(css);
 render();
-window.MD_PCT2_INSTRUCTOR_REVIEW_91146={ready:true,version:'9.11.51',placement:'PCT II',counts:{review:150,definitions:441,uniqueTotal:591,reviewObjectives:50,keywords:147},answerCounts:keyCounts,authenticRhythmImages:rhythmPool.length,preview:build,open,errors:[]};
+window.MD_PCT2_INSTRUCTOR_REVIEW_91146={ready:true,version:'9.11.52',placement:'PCT II',counts:{review:150,definitions:441,uniqueTotal:591,reviewObjectives:50,keywords:147},answerCounts:keyCounts,authenticRhythmImages:rhythmPool.length,preview:build,open,errors:[]};
 })();
