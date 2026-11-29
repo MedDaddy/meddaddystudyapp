@@ -146,7 +146,7 @@ for(const button of page.querySelectorAll('[data-inst-mode]'))button.onclick=()=
  const questions=build(button.dataset.instMode);
  if(!Array.isArray(questions)){meta.textContent=questions?.error||'No exam available';return;}
  if(questions.length<50||new Set(questions.map(q=>q.id)).size!==questions.length||
- new Set(questions.map(q=>norm(q.prompt))).size!==questions.length||
+ new Set(questions.map(q=>norm(q.prompt)+'|'+(q.imageId||''))).size!==questions.length||
  questions.some(q=>registry.get(q.id)!==q)){
   meta.textContent='Session blocked by count, duplicate or question registry mismatch. Progress unchanged.';return;
  }
