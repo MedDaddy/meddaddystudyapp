@@ -106,3 +106,8 @@ Updated: 2026-11-07. Current A&P textbook review rule through v9.11.19.
 ## QA before describing work as complete
 - Verify source coverage, factual accuracy, PCP scope, answer keys, combinations, distinct plausible options, duplicates, leakage, rationale specificity, and quiz runtime behavior.
 - Report remaining unverified or unfinished checks candidly. Do not call a staged file or a basic syntax check a full tested release.
+
+## Fixed full-set launch and transparent distribution — 2026-11-29
+- A tile promising a full set must launch the exact complete available bank, without a separate length dropdown or default 50 cap. A 50-question mock is a separate explicitly named tile. No silent truncation.
+- For PCT II final instructor review, distribute questions in randomized concept rounds: each review point or vocabulary term appears once before repeated variants; interleave categories proportionally within each round. Preserve actual answer keys and original mock ordering. Full-set question count and unique IDs must be checked; report runtime discrepancies. Do not claim actual engine order without verifying it.
+- Keep the curated clinical 50 and instructor-specific review distinct; automated ranking is not a substitute for question-level editorial review or source verification.

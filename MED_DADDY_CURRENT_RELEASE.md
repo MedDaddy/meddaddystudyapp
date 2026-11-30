@@ -1,8 +1,13 @@
 # Med Daddy — Current release and source-deck inventory
-Updated: 2026-11-07
-**Current repository version:** v9.11.19
+Updated: 2026-11-29
+**Current repository version:** v9.11.56
 **Repository:** MedDaddy/meddaddystudyapp (main)
-**Current new unit:** A&P II Lymphatic & Immune Systems
+**Current priority:** PCT II final examination
+
+## v9.11.56 — Full-deck launch and spread
+- Removed instructor review session-length selector. Full 150, 337 and 487 tiles launch exact counts, while 50 and 147 modes remain explicit. Randomized concept-round ordering with proportional category interleaving. Runtime count mismatch is surfaced rather than silently truncated.
+- v9.11.55 added a curated clinical 50 across six units; 28 items revised or given new individual rationales. Source references inherited from repository; original source documents not independently accessible. No live browser verification or full bank clinical certification.
+- Selection algorithm checked with 20 simulated bank runs matching current counts. Actual browser engine ordering remains unverified.
 
 ## v9.11.19 — Patton Chapters 31–33 end-of-chapter review bank (2026-11-07)
 - User requested **questions based directly on the actual end-of-chapter reviews** in uploaded *Patton Anatomy & Physiology, 11th Edition*. Earlier chapters were used as context; the book's end-of-chapter REVIEW and CRITICAL THINKING prompts were **not systematically read or covered** before this release. That limitation was acknowledged to the user.

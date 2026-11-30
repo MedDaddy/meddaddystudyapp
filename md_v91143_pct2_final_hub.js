@@ -231,6 +231,6 @@ css.textContent=
 '@media(max-width:700px){#pct2FinalExamPage .md-pct-final-grid,#pct2FinalExamPage .md-pct-final-breakdown{grid-template-columns:1fr}#pct2FinalExamPage .md-pct-final-panel{padding:15px}}';
 document.head.appendChild(css);
 render();
-document.title='Med Daddy v9.11.54 — PCT II Comprehensive Final';
-window.MD_PCT2_FINAL_91143={ready:true,version:'9.11.54',units:units.map(u=>({id:u.id,name:u.name,available:available[u.id]})),modes:modes.map(m=>({id:m.id,count:m.count,minimumPerUnit:m.min})),sourcePolicy:'Source-linked original Med Daddy PCT II question registry only',strictQuotas:true,open,previewQuotas:quotas,build};
+document.title='Med Daddy v9.11.56 — PCT II Comprehensive Final';
+window.MD_PCT2_FINAL_91143={ready:true,version:'9.11.56',units:units.map(u=>({id:u.id,name:u.name,available:available[u.id]})),modes:modes.map(m=>({id:m.id,count:m.count,minimumPerUnit:m.min})),sourcePolicy:'Source-linked original Med Daddy PCT II question registry only',strictQuotas:true,open,previewQuotas:quotas,build};
 })();
