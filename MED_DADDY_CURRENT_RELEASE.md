@@ -1,8 +1,11 @@
 # Med Daddy — Current release and source-deck inventory
 Updated: 2026-11-29
-**Current repository version:** v9.11.56
+**Current repository version:** v9.11.57
 **Repository:** MedDaddy/meddaddystudyapp (main)
 **Current priority:** PCT II final examination
+
+## v9.11.57 — Glossary quality gate
+- 39 individual editorial replacements, 233 active vocabulary questions across 147 concepts, 208 held; full instructor master 383. All generic recognition/association prompts and literal keyed-answer echoes blocked from practice. Actual source scripts executed for pre-launch counts; no live browser verification.
 
 ## v9.11.56 — Full-deck launch and spread
 - Removed instructor review session-length selector. Full 150, 337 and 487 tiles launch exact counts, while 50 and 147 modes remain explicit. Randomized concept-round ordering with proportional category interleaving. Runtime count mismatch is surfaced rather than silently truncated.
