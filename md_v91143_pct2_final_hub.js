@@ -63,9 +63,22 @@ for(const q of all){
  stemOrigin.set(stem,category);
  byUnit[category].push(q);
 }
+function clinicalRank(q){
+ const p=String(q.prompt||''), a=q.choices.join(' '), metadata=[q.topic,q.objective,q.bankType,q.difficulty,q.bloom,q.sourceTitle,q.sourceLocator,q.source].join(' ');
+ const patient=/\b(patient|year.old|y\/o|adult|child|infant|crew|paramedic|worker|found|presents|reports|arrives)\b/i.test(p);
+ const finding=/\b(BP|SBP|HR|RR|GCS|BGL|SpO2|ECG|mmHg|mmol|pulse|breathing|temperature|glucose|hypotens|tachycard|bradycard|conscious|swallow|vomit|pain|bleeding|wheez|rash|seizure|confus)\w*/i.test(p);
+ const decision=/\b(plan|priority|priorities|next|most appropriate|best|withhold|contraindicat|administer|eligible|management|treatment|transport|reassess|interpret|diagnosis|likely|indicated|permitted|sequence)\w*/i.test(p);
+ const directive=/\b(PCS|directive|BLS|ALS|MED CHECK|PCP)\b/i.test(metadata+' '+p);
+ const competing=/\b(give|administer|withhold|assess|monitor|transport|reassess|delay|repeat|oxygen|ventilat|dose|mg|mcg|route)\w*/i.test(a);
+ const combo=/\b(complete plan|sequence|combination|which actions|which statements)\b/i.test(p);
+ const wrong=q.whyWrong||{}, values=Object.values(wrong).map(x=>String(x||'').trim());
+ const detailed=values.length===3&&new Set(values.map(normal)).size===3&&values.every(x=>x.length>=18);
+ const recall=/^(define|what is the definition|which term|what term|what does .{1,45} stand for)\b/i.test(p);
+ return (patient&&finding&&decision?14:0)+(directive&&decision?10:0)+(decision&&competing?8:0)+(combo?5:0)+(detailed?5:0)+(q.imageId?6:0)-(recall?14:0);
+}
 function score(q){
  const type=String(q.bankType||'');
- let s=0;
+ let s=clinicalRank(q);
  if(q.sourceLocator||q.source||q.reviewReference)s+=6;
  if(q.whyCorrect&&q.whyCorrect.length>=35)s+=4;
  if(q.whyWrong&&Object.keys(q.whyWrong).length===3)s+=3;
@@ -85,10 +98,10 @@ const available=Object.fromEntries(units.map(u=>[u.id,pools[u.id].length]));
 const minimum=Math.min(...Object.values(available));
 const maxFull=Math.floor(minimum/10)*60;
 const modes=[
- {id:'mock50',title:'Instructor Mock 50',icon:'🎯',desc:'50 questions · 8 per unit + 2 rotating extras',count:50,min:9},
- {id:'even60',title:'Perfectly Balanced 60',icon:'⚖️',desc:'60 questions · exactly 10 from each unit',count:60,min:10},
- {id:'extended120',title:'Full Final 120',icon:'🏆',desc:'120 questions · exactly 20 from each unit',count:120,min:20},
- {id:'marathon180',title:'Final Marathon 180',icon:'🔥',desc:'180 questions · exactly 30 from each unit',count:180,min:30}
+ {id:'mock50',title:'Clinical Judgment Mock 50',icon:'🎯',desc:'50 questions · 8 per unit + 2 rotating extras',count:50,min:9},
+ {id:'even60',title:'Clinical Judgment 60',icon:'⚖️',desc:'60 questions · exactly 10 from each unit',count:60,min:10},
+ {id:'extended120',title:'Clinical Judgment 120',icon:'🏆',desc:'120 questions · exactly 20 from each unit',count:120,min:20},
+ {id:'marathon180',title:'Clinical Judgment 180',icon:'🔥',desc:'180 questions · exactly 30 from each unit',count:180,min:30}
 ];
 if(errors.length){
  window.MD_PCT2_FINAL_91143={ready:false,errors,available};
@@ -112,7 +125,7 @@ page.innerHTML=
  '<div class="md-pct-final-unit"><span>'+u.icon+' '+u.name+'</span><strong data-pct-final-count="'+u.id+'">—</strong></div>').join('')+'</div>'+
  '<p id="md-pct-final-status" class="md-pct-final-status" role="status" aria-live="polite"></p>'+
  '<details><summary>Source selection and quality controls</summary><p>Draws from the original safe, already-loaded Med Daddy PCT II banks and source-linked lecture/review/directive questions. Original question IDs, answer rationales, images (when supported by the core engine) and user progress are preserved. No new clinical dosing instructions or unsourced questions are inserted.</p>'+
- '<p>Selection checks the answer key, distinct choices, repeated stems and answer-option echoes, favours questions with cited slide/review sources and substantive explanations, and enforces unit quotas before starting. The 50-question version cannot mathematically give six units identical whole-number counts; the two additional slots rotate between units across sessions.</p>'+
+ '<p>Selection prioritizes patient presentations with meaningful findings and decisions, directive application, competing treatment plans, sequences, authentic ECG images and distinct explanations; it retains source and unit quotas. Ranking is a heuristic, not a new clinical audit. The 50-question version cannot mathematically give six units identical whole-number counts; the two additional slots rotate between units across sessions.</p>'+
  '<p>These are mixed finals drawn from existing banks, not a claim that every legacy source question has undergone new manual clinical verification. When a unit lacks enough qualifying questions, the affected mock is blocked instead of silently changing the distribution.</p></details>'+
  '</section>';
 parent.prepend(page);
@@ -145,7 +158,7 @@ function choose(pool,number,selected,usedStems,keyCounts,topicCounts,allowedLett
     const letter=q.answer;
     const letterPressure=keyCounts[letter]*10+(allowedLetters&&keyCounts[letter]>=allowedLetters?75:0);
     const topic=(q.topic||q.conceptGroup||q.objective||'misc').toLowerCase();
-    return score(q)*3-letterPressure-(topicCounts[topic]||0)*12;
+    return score(q)*3-letterPressure-(topicCounts[topic]||0)*18;
    }
    return rank(b)-rank(a);
   });
@@ -218,6 +231,6 @@ css.textContent=
 '@media(max-width:700px){#pct2FinalExamPage .md-pct-final-grid,#pct2FinalExamPage .md-pct-final-breakdown{grid-template-columns:1fr}#pct2FinalExamPage .md-pct-final-panel{padding:15px}}';
 document.head.appendChild(css);
 render();
-document.title='Med Daddy v9.11.43 — PCT II Comprehensive Final';
-window.MD_PCT2_FINAL_91143={ready:true,version:'9.11.43',units:units.map(u=>({id:u.id,name:u.name,available:available[u.id]})),modes:modes.map(m=>({id:m.id,count:m.count,minimumPerUnit:m.min})),sourcePolicy:'Source-linked original Med Daddy PCT II question registry only',strictQuotas:true,open,previewQuotas:quotas,build};
+document.title='Med Daddy v9.11.54 — PCT II Comprehensive Final';
+window.MD_PCT2_FINAL_91143={ready:true,version:'9.11.54',units:units.map(u=>({id:u.id,name:u.name,available:available[u.id]})),modes:modes.map(m=>({id:m.id,count:m.count,minimumPerUnit:m.min})),sourcePolicy:'Source-linked original Med Daddy PCT II question registry only',strictQuotas:true,open,previewQuotas:quotas,build};
 })();
