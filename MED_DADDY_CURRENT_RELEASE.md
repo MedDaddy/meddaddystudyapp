@@ -1,8 +1,11 @@
 # Med Daddy — Current release and source-deck inventory
 Updated: 2026-12-01
-**Current repository version:** v9.11.59
+**Current repository version:** v9.11.60
 **Repository:** MedDaddy/meddaddystudyapp (main)
 **Current priority:** A&P II final examination — December 3
+
+## v9.11.60 — Instructor final editorial coverage correction
+- 27 substantive question revisions and 10 explanation expansions; retains 150 questions, three per each of 50 review objectives. Improved missing subtopic coverage and closer alternatives. Revised question IDs changed, unchanged IDs retained. 90 selector simulations and three simulated launch controls passed. Original source answers and actual browser deployment remain unverified.
 
 ## v9.11.59 — Actual A&P II instructor final review
 - 150 new questions, 3 per each of the 50 numbered study questions, including nervous-system topics. 50/100/full 150 fixed tiles; each 50-question round covers every objective once. Existing general 100 kept separate. Keyword list not yet comprehensively mapped. 90 selector simulations and 3 simulated launch clicks; original lecture verification and live browser QA outstanding.
