@@ -114,3 +114,6 @@ Updated: 2026-11-07. Current A&P textbook review rule through v9.11.19.
 
 ## Glossary quality gate (v9.11.57)
 - No vague generated prompts such as “Which condition, finding or concept is best supported?” or “Which additional clinical association or mechanism...” in practice. Ask an explicit, answerable question with alternatives at comparable levels of specificity. Screen the exact keyed answer as a whole word/phrase regardless of length (iodine, opiate, ulcer, etc.). Do not label a mechanically generated question instructor-high merely because of metadata. Withhold defective items from ALL active registries while preserving archives; counts and coverage must reflect active questions.
+
+## A&P II final practice — v9.11.58
+- Follow the successful Lymphatic and Endocrine style: direct anatomy/function/sequence/feedback distinctions, no abstract boilerplate or paramedic treatment scenarios. Assess all choices individually; answer explanations must identify the exact mechanism or distinction. Final prep uses fixed-count tile buttons with unit-interleaved rounds and no hidden length cap. Equal quotas are a review design unless a cumulative instructor review supports other weighting. No claim of full final-review or original-textbook verification from inherited source locators alone.

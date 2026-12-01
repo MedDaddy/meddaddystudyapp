@@ -1,8 +1,12 @@
 # Med Daddy — Current release and source-deck inventory
-Updated: 2026-11-29
-**Current repository version:** v9.11.57
+Updated: 2026-12-01
+**Current repository version:** v9.11.58
 **Repository:** MedDaddy/meddaddystudyapp (main)
-**Current priority:** PCT II final examination
+**Current priority:** A&P II final examination — December 3
+
+## v9.11.58 — A&P II cumulative final prep
+- 100 individually authored source-linked questions across five existing units; 20 per unit. High-Yield 50, nonoverlapping Second Final 50, Mixed Final 75 and Full Final 100. Exact count, interleaved five-unit rounds, balanced answer keys and individual distractor explanations. Original unit banks/mocks retained.
+- Simulated 60 selection runs and all four launch buttons; actual browser/deployment and independent original lecture verification outstanding. Cumulative final review unavailable; equal unit weighting is not a prediction of the instructor's exam.
 
 ## v9.11.57 — Glossary quality gate
 - 39 individual editorial replacements, 233 active vocabulary questions across 147 concepts, 208 held; full instructor master 383. All generic recognition/association prompts and literal keyed-answer echoes blocked from practice. Actual source scripts executed for pre-launch counts; no live browser verification.
