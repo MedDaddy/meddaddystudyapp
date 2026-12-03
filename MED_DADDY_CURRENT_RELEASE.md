@@ -1,8 +1,11 @@
 # Med Daddy — Current release and source-deck inventory
 Updated: 2026-12-01
-**Current repository version:** v9.11.61
+**Current repository version:** v9.11.62
 **Repository:** MedDaddy/meddaddystudyapp (main)
 **Current priority:** A&P II final examination — December 3
+
+## v9.11.62 — Urinary benchmark rapid review
+- Rapid review expanded to 150 direct questions: 3 per numbered point. Fixed 50/100/150 modes, prior hard deck retained. User identified prior private Urinary mock as 1-to-1 difficulty benchmark. Prior conversation described short factual instructor-style items; inspected preserved 150-question urinary source as corroboration. Original private 50 not recovered as a complete file in current file search; no private wording republished. Added 50 direct questions to rapid 100, now 3 per objective. Existing 100 and harder 150 IDs unchanged. 150 unique stems, 38/38/37/37 keys, per-option explanations, 90 selector simulations and all three mock launch clicks. Actual live engine/browser and cause of previous 149/150 discrepancy not verified. Exact equivalence of difficulty is a target, not measured validation.
 
 ## v9.11.61 — A&P II rapid core review
 - 100 direct questions (2 per instructor review point), fixed 50/100 modes, short answers, individual explanations. Harder 150 retained. 60 simulated selection tests and both simulated launch clicks passed; real browser count and deployment not verified.

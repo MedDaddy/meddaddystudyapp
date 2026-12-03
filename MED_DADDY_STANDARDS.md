@@ -120,3 +120,6 @@ Updated: 2026-11-07. Current A&P textbook review rule through v9.11.19.
 
 ## Exam-day rapid practice — v9.11.61
 - When user requests big-picture repetitions, add a separate core/direct deck rather than forcing all questions to instructor-high complexity. Test one main concept per stem with plausible same-category choices; preserve harder decks. Full-set count and concept coverage still apply.
+
+## A&P difficulty benchmark — v9.11.62
+- User explicitly identifies the private Urinary exam as approximately 1-to-1 difficulty. For A&P core practice use that benchmark: short factual questions, familiar lecture terms, direct functions and locations, plausible same-category alternatives; avoid combining multiple mechanisms or advanced qualifications into one question. Preserve original private test; do not republish private wording. Instructor-high is not the default for rapid core practice.
