@@ -1,8 +1,11 @@
 # Med Daddy — Current release and source-deck inventory
 Updated: 2026-12-01
-**Current repository version:** v9.11.60
+**Current repository version:** v9.11.61
 **Repository:** MedDaddy/meddaddystudyapp (main)
 **Current priority:** A&P II final examination — December 3
+
+## v9.11.61 — A&P II rapid core review
+- 100 direct questions (2 per instructor review point), fixed 50/100 modes, short answers, individual explanations. Harder 150 retained. 60 simulated selection tests and both simulated launch clicks passed; real browser count and deployment not verified.
 
 ## v9.11.60 — Instructor final editorial coverage correction
 - 27 substantive question revisions and 10 explanation expansions; retains 150 questions, three per each of 50 review objectives. Improved missing subtopic coverage and closer alternatives. Revised question IDs changed, unchanged IDs retained. 90 selector simulations and three simulated launch controls passed. Original source answers and actual browser deployment remain unverified.

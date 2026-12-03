@@ -1,0 +1,18 @@
+(()=>{'use strict';
+const all=window.MD_AP2_RAPID_91161||[],reg=window.MD_SAFE_QUESTIONS,parent=document.getElementById('ap2UrinaryPage'),page=document.getElementById('ap2FinalPrepPage'),errors=[];
+const groups=Array.from({length:50},(_,i)=>all.filter(q=>q.reviewPoint===i+1));
+const norm=s=>String(s||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+if(!page||!parent||!(reg instanceof Map)||typeof start!=='function'||typeof shuffle!=='function')errors.push('Missing engine');
+if(all.length!==100||new Set(all.map(q=>q.id)).size!==100||new Set(all.map(q=>norm(q.prompt))).size!==100||groups.some(g=>g.length!==2))errors.push('Coverage');
+for(const q of all){const k=q.choices?.['ABCD'.indexOf(q.answer)];if(!k||q.choices.length!==4||new Set(q.choices.map(norm)).size!==4||(' '+norm(q.prompt)+' ').includes(' '+norm(k)+' ')||!q.whyCorrect||Object.keys(q.whyWrong||{}).length!==3||q.choices.some((c,i)=>'ABCD'[i]!==q.answer&&!q.whyWrong[c])||reg?.has(q.id))errors.push(q.id);}
+const host=page?.querySelector('.md-ap-final-panel');if(!host)errors.push('Missing panel');
+if(errors.length){window.MD_AP2_RAPID_UI_91161={ready:false,errors};return;}
+function build(mode){const g=groups.map(a=>shuffle(a.slice()));if(mode==='rapid50')return shuffle(g.map(a=>a[0]));if(mode==='rapid100')return [...shuffle(g.map(a=>a[0])),...shuffle(g.map(a=>a[1]))];return [];}
+for(const [mode,n] of [['rapid50',50],['rapid100',100]]){const a=build(mode);if(a.length!==n||new Set(a.map(q=>q.id)).size!==n||Array.from({length:n/50},(_,i)=>new Set(a.slice(i*50,i*50+50).map(q=>q.reviewPoint)).size).some(c=>c!==50))errors.push('Selection '+mode);}
+if(errors.length){window.MD_AP2_RAPID_UI_91161={ready:false,errors};return;}
+all.forEach(q=>reg.set(q.id,q));if(typeof BANK!=='undefined'&&Array.isArray(BANK))all.forEach(q=>{if(!BANK.some(x=>x.id===q.id))BANK.push(q);});
+const panel=document.createElement('section');panel.className='md-ap-final-review-section';panel.innerHTML='<h2>Rapid Core Review — recommended for exam-day reps</h2><p>Short, direct questions about the main structures, functions, pathways and hormones. Two new questions per numbered instructor objective. One complete pass through all 50 objectives before repeating a point.</p><div class="md-ap-final-tiles"><button type="button" data-aprapid="rapid50"><span>⚡</span><strong>Rapid Core 50</strong><small>One direct question per review point</small></button><button type="button" data-aprapid="rapid100"><span>🎯</span><strong>Full Rapid Core — 100</strong><small>All 100 questions · two passes through all 50 objectives</small></button></div><p id="md-aprapid-status" role="status"></p>';
+host.prepend(panel);const status=panel.querySelector('#md-aprapid-status');
+for(const btn of panel.querySelectorAll('[data-aprapid]'))btn.onclick=()=>{const m=btn.dataset.aprapid,a=build(m),n=m==='rapid100'?100:50;if(a.length!==n||new Set(a.map(q=>q.id)).size!==n||a.some(q=>reg.get(q.id)!==q)){status.textContent='Cannot start: question count mismatch.';return;}for(const id of ['recycle','adaptiveNext']){const e=document.getElementById(id);if(e)e.checked=false;}parent.classList.remove('md-ap-final-visible');page.style.display='none';start(a);if(typeof quiz!=='undefined'&&Array.isArray(quiz)){const actual=quiz.length;window.MD_AP2_RAPID_LAST={expected:n,actual,orderPreserved:actual===n&&quiz.every((q,i)=>q.id===a[i].id),missing:a.filter(q=>!quiz.some(x=>x.id===q.id)).map(q=>q.id)};if(actual!==n)alert('Expected '+n+' questions but engine loaded '+actual+'. A question was removed by the engine.');}};
+window.MD_AP2_RAPID_UI_91161={ready:true,build,counts:{all:100,points:50},errors:[]};
+})();

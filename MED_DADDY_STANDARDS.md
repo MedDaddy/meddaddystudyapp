@@ -117,3 +117,6 @@ Updated: 2026-11-07. Current A&P textbook review rule through v9.11.19.
 
 ## A&P II final practice — v9.11.58
 - Follow the successful Lymphatic and Endocrine style: direct anatomy/function/sequence/feedback distinctions, no abstract boilerplate or paramedic treatment scenarios. Assess all choices individually; answer explanations must identify the exact mechanism or distinction. Final prep uses fixed-count tile buttons with unit-interleaved rounds and no hidden length cap. Equal quotas are a review design unless a cumulative instructor review supports other weighting. No claim of full final-review or original-textbook verification from inherited source locators alone.
+
+## Exam-day rapid practice — v9.11.61
+- When user requests big-picture repetitions, add a separate core/direct deck rather than forcing all questions to instructor-high complexity. Test one main concept per stem with plausible same-category choices; preserve harder decks. Full-set count and concept coverage still apply.
