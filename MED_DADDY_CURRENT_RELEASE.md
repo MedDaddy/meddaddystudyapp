@@ -1,8 +1,11 @@
 # Med Daddy — Current release and source-deck inventory
 Updated: 2026-12-01
-**Current repository version:** v9.11.62
+**Current repository version:** v9.11.63
 **Repository:** MedDaddy/meddaddystudyapp (main)
-**Current priority:** A&P II final examination — December 3
+**Current priority:** Next-cohort Field Mode, medication safety, PCT II and A&P II audit
+
+## v9.11.63 — Next-cohort priority audit, first repair pass
+- Directive-specific medication navigation replaces unsafe drug-only dose shortcut; official links and education-only scope notice. Medication exam exact counts and category filter. Repaired A&P 149/150 gate issue and calcium wording. See audits/NEXT_COHORT_PRIORITY_AUDIT_v9.11.63.md. Full clinical and browser validation outstanding.
 
 ## v9.11.62 — Urinary benchmark rapid review
 - Rapid review expanded to 150 direct questions: 3 per numbered point. Fixed 50/100/150 modes, prior hard deck retained. User identified prior private Urinary mock as 1-to-1 difficulty benchmark. Prior conversation described short factual instructor-style items; inspected preserved 150-question urinary source as corroboration. Original private 50 not recovered as a complete file in current file search; no private wording republished. Added 50 direct questions to rapid 100, now 3 per objective. Existing 100 and harder 150 IDs unchanged. 150 unique stems, 38/38/37/37 keys, per-option explanations, 90 selector simulations and all three mock launch clicks. Actual live engine/browser and cause of previous 149/150 discrepancy not verified. Exact equivalence of difficulty is a target, not measured validation.

@@ -44,12 +44,7 @@
  const registration=window.MD_SAFE_QUESTIONS;
  const problems=[];
  if(!(registration instanceof Map))problems.push('Safety registry unavailable');
- else for(const q of all){
-  const found=registration.get(q.id);
-  if(!found)problems.push('Missing source question registry: '+q.id);
-  else if(found.answer!==q.answer||found.prompt!==q.prompt)problems.push('Safety registry mismatch: '+q.id);
- }
- if(foundations.length!==old.length)problems.push('Original medication bank has invalid/incomplete source question records');
+ // Per-selection checks use current registry rather than blocking all decks for one unavailable item.
  const host=document.getElementById('pcpMasteryContent');
  if(!host)problems.push('Original PCP Medication Mastery page not found');
  const style=document.createElement('style');style.id='md-pcp-med-gold-91111-style';
@@ -64,7 +59,7 @@
   root.querySelectorAll('button.study-primary-card').forEach(btn=>{
    if((btn.getAttribute('onclick')||'').includes("showPCPMastery('medications')")){
     const t=btn.querySelector('small');
-    if(t)t.textContent='30 medication entries • clinical scenarios, dose calculations & MED CHECK';
+    if(t)t.textContent='30 medication entries • scope-filtered study and exact exam lengths';
    }
   });
  }
@@ -75,7 +70,7 @@
   '<section class="card" id="md-pcp-med-gold">'+
   '<span class="companion-kicker">ONTARIO PCP • ALS PCS 5.4 • AUGUST 2026 COMPANION</span>'+
   '<h1>💊 PCP Medication Mastery</h1>'+
-  '<p>Clinical directive application first. Choose an exam bank, assess patient details, then select the best medication decision. Each answer includes why the other three options are wrong.</p>'+
+  '<p>Clinical study practice. Choose an authorization category and deck; confirm current official directives and local authorization independently. Answers are source-linked, not a clinical certification.</p>'+
   '<div class="med-gold-options"><label for="md-pcp-gold-bank">Question deck</label>'+
   '<select id="md-pcp-gold-bank">'+
   '<option value="clinical">Clinical Directive Decisions — recommended</option>'+
@@ -85,6 +80,7 @@
   '<option value="all">All PCP Medication Questions — Complete Bank</option>'+
   '<option value="foundations">Foundations, Pharmacology &amp; Original Medications</option>'+
   '</select>'+
+  '<label for="md-pcp-gold-scope">Authorization category</label><select id="md-pcp-gold-scope"><option value="core">Core and scope/safety</option><option value="all">All categories (study only)</option><option value="Auxiliary">Auxiliary</option><option value="Special Event">Special Event</option><option value="Chemical Exposure">Chemical Exposure</option><option value="Scope &amp; Safety">Scope &amp; Safety</option></select>'+ 
   '<label for="md-pcp-gold-length">Exam size</label>'+
   '<select id="md-pcp-gold-length"><option value="50">50 questions</option><option value="75">75 questions</option><option value="100">100 questions</option><option value="all">Entire selected bank</option></select>'+
   '<button type="button" class="success" id="md-pcp-gold-start">Start Medication Exam</button></div>'+
@@ -92,32 +88,35 @@
   '<p class="small">Ontario PCP core and authorized auxiliary/special-event pathways are distinct. Exact indications, contraindications, weights, ages, doses, maximums, and authorization govern each answer. The original medication bank is preserved.</p>'+
   '<button type="button" class="secondary" id="md-pcp-gold-reference">Open PCP Directive Reference Cards</button>'+
   '</section>';
-  const select=host.querySelector('#md-pcp-gold-bank'),length=host.querySelector('#md-pcp-gold-length'),meta=host.querySelector('#md-pcp-gold-meta');
-  const update=()=>{
-   const p=pools[select.value]||[];
-   meta.textContent=p.length+' source-anchored questions • '+new Set(p.map(q=>q.topic)).size+' topics • 50-question minimum';
-   if(length.value!=='all'&&p.length<Number(length.value)&&p.length>=50)length.value='50';
+  const select=host.querySelector('#md-pcp-gold-bank'),length=host.querySelector('#md-pcp-gold-length'),scope=host.querySelector('#md-pcp-gold-scope'),meta=host.querySelector('#md-pcp-gold-meta');
+  const getSelection=()=>{
+    const raw=(pools[select.value]||[]).filter(q=>scope.value==='all'||(scope.value==='core'?['Core','Scope & Safety'].includes(q.studyGroup):q.studyGroup===scope.value));
+    const seen=new Set(),stems=new Set(),out=[];
+    for(const old of raw){const q=registration?.get(old.id);if(!q||!valid(q)||(typeof mdLeakReason==='function'&&mdLeakReason(q)))continue;
+      const identity=q.questionIdentity||q.id,stem=String(q.prompt).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+      if(seen.has(identity)||stems.has(stem))continue;seen.add(identity);stems.add(stem);out.push(q);}
+    return {out,excluded:raw.length-out.length};
   };
-  select.onchange=update;length.onchange=update;update();
+  const update=()=>{
+    const {out:p,excluded}=getSelection();
+    for(const opt of length.options){if(opt.value==='all'){opt.textContent='Entire selected bank ('+p.length+')';opt.disabled=!p.length;}else opt.disabled=Number(opt.value)>p.length;}
+    if(length.selectedOptions[0]?.disabled)length.value='all';
+    meta.textContent=p.length+' available source-linked study questions • '+new Set(p.map(q=>q.topic)).size+' topics'+(excluded?' • '+excluded+' unavailable or duplicate records excluded':'')+'. Exact requested size; no silent cap. Not clinically certified.';
+    host.querySelector('#md-pcp-gold-start').disabled=!p.length;
+  };
+  select.onchange=update;length.onchange=update;scope.onchange=update;update();
   host.querySelector('#md-pcp-gold-start').onclick=()=>{
-   const source=pools[select.value]||[];
-   if(source.length<50){meta.textContent='Fewer than 50 verified questions in this selection. Choose a broader bank.';return;}
-   if(!(registration instanceof Map)||source.some(q=>!registration.has(q.id))){
-    meta.textContent='Safety registry verification failed. Study progress remains untouched.';return;
-   }
-   const count=length.value==='all'?source.length:Math.min(Number(length.value),source.length);
-   const pool=typeof shuffle==='function'?shuffle(source.slice()):source.slice();
-   const topicGroups=new Map();
-   for(const q of pool){if(!topicGroups.has(q.topic))topicGroups.set(q.topic,[]);topicGroups.get(q.topic).push(q);}
-   const buckets=[...topicGroups.values()];
-   const chosen=[];let pass=0;
-   while(chosen.length<count&&buckets.some(b=>b.length)&&pass++<source.length+1){
-    for(const b of buckets){if(chosen.length<count&&b.length)chosen.push(b.pop());}
-   }
-   if(chosen.length<50){meta.textContent='Cannot form a full practice exam without repeats.';return;}
-   const recycle=document.getElementById('recycle');if(recycle)recycle.checked=false;
-   if(typeof start==='function')start(chosen);
-   else meta.textContent='Study engine unavailable: no progress modified.';
+    const {out:source}=getSelection();
+    const count=length.value==='all'?source.length:Number(length.value);
+    if(!Number.isInteger(count)||count<=0||count>source.length){meta.textContent='Requested '+count+'; only '+source.length+' available. Choose an available size.';return;}
+    const pool=typeof shuffle==='function'?shuffle(source.slice()):source.slice(),topicGroups=new Map();
+    for(const q of pool){if(!topicGroups.has(q.topic))topicGroups.set(q.topic,[]);topicGroups.get(q.topic).push(q);}
+    const buckets=[...topicGroups.values()],chosen=[];let pass=0;
+    while(chosen.length<count&&buckets.some(b=>b.length)&&pass++<source.length+1){for(const bucket of buckets){if(chosen.length<count&&bucket.length)chosen.push(bucket.pop());}}
+    if(chosen.length!==count||new Set(chosen.map(q=>q.questionIdentity||q.id)).size!==count){meta.textContent='Cannot form requested exam without repeats.';return;}
+    for(const id of ['recycle','adaptiveNext']){const el=document.getElementById(id);if(el)el.checked=false;}
+    start(chosen);
+    if(typeof quiz!=='undefined'&&Array.isArray(quiz)){window.MD_MED_LAST_91163={expected:count,actual:quiz.length};if(quiz.length!==count)alert('Expected '+count+' questions; engine loaded '+quiz.length+'. Please report this discrepancy.');}
   };
   host.querySelector('#md-pcp-gold-reference').onclick=()=>{if(typeof showPCPDirectiveStudy==='function')showPCPDirectiveStudy();};
  }
