@@ -71,7 +71,7 @@ css.textContent='#pct3PedStudyPage .md-ped-shell{max-width:1160px;margin:12px au
  '#pct3PedStudyPage .md-ped-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}'+
  '#pct3PedStudyPage .md-ped-tile{display:flex;flex-direction:column;gap:7px;align-items:flex-start;text-align:left;min-height:120px;background:#17344b;border:1px solid #52758d;color:#f0f8ff;border-radius:12px;padding:15px;cursor:pointer;white-space:normal}'+
  '#pct3PedStudyPage .md-ped-tile[aria-pressed=true]{border:2px solid #77d9e6;background:#17485a}#pct3PedStudyPage .md-ped-tile:hover{background:#1b455d}#pct3PedStudyPage .md-ped-tile strong{font-size:1.05rem}#pct3PedStudyPage .md-ped-tile small{line-height:1.4;color:#bdd3e5}'+
- '#pct3PedStudyPage .md-ped-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;padding:14px;background:#0a1c2c;border-radius:12px}#pct3PedStudyPage label{display:flex;flex-direction:column;gap:5px;font-weight:700}#pct3PedStudyPage select{width:100%;min-height:44px;background:#10143a;color:#f0f8ff;border:1px solid #577b95;border-radius:8px;padding:8px;font:inherit}#md-ped-start{min-height:44px;font-weight:750}'+
+ '#pct3PedStudyPage .md-ped-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;padding:14px;background:#0a1c2c;border-radius:12px}#pct3PedStudyPage label{display:flex;flex-direction:column;gap:5px;font-weight:700}#pct3PedStudyPage select{width:100%;min-height:44px;background:#10283a;color:#f0f8ff;border:1px solid #577b95;border-radius:8px;padding:8px;font:inherit}#md-ped-start{min-height:44px;font-weight:750}'+
  '#pct3PedStudyPage details{padding:12px;margin:12px 0;border:1px solid #46677f;border-radius:8px}#pct3PedStudyPage summary{cursor:pointer;font-weight:700}#pct3PedStudyPage .md-ped-flag{padding:12px 0;border-bottom:1px solid #46677f}'+
  '#quiz #qtext>div:last-child{white-space:pre-line}'+
  '@media(max-width:760px){#pct3PedStudyPage .md-ped-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#pct3PedStudyPage .md-ped-controls{grid-template-columns:1fr 1fr}#md-ped-start{grid-column:1/-1}}'+
@@ -99,13 +99,20 @@ function refresh(){
  $('md-ped-progress').textContent=authored.filter(q=>s.has(q.id)).length+' / 206 seen · '+authored.filter(q=>m.has(q.id)).length+' to review';
  status.textContent=name+' · '+p.length+' eligible · '+n+' questions in this session.';
  startButton.disabled=n===0;
- for(const t of page.querySelectorAll('[data-md-ped-bank]'))t.setAttribute('aria-pressed',String(t.dataset.mdPct3Bank===active));
+ for(const t of page.querySelectorAll('[data-md-ped-bank]'))t.setAttribute('aria-pressed',String(t.dataset.mdPedBank===active));
 }
 function select(key){if(!pools[key])return;active=key;size.value=(key==='high'||key==='combos'||key==='mock')?'all':'50';filter.value='all';refresh();}
 function open(){show('pct3PedStudyPage');refresh();}
 tile.onclick=open;
-$('md-ped-ob-back').onclick=()=>show('studyHub');
-for(const t of page.querySelectorAll('[data-md-ped-bank]'))t.onclick=()=>select(t.dataset.mdPct3Bank);
+$('md-ped-ob-back').textContent='← PCT III units';
+$('md-ped-ob-back').onclick=()=>show('pct3CourseStudyPage');
+$('pct3-course-back').onclick=()=>show('studyHub');
+obTile.onclick=()=>window.MD_PCT3_OB_91164.open();
+const obBack=$('md-pct3-ob-back');
+if(obBack){obBack.textContent='← PCT III units';obBack.onclick=()=>show('pct3CourseStudyPage');}
+courseTile.innerHTML='<span aria-hidden="true">🩺</span><div><small>SEMESTER 3</small><strong>Patient Care &amp; Theory III</strong><p>Obstetrics &amp; Neonatal Care · Pediatrics &amp; Abuse</p><b>2 units · 666 authored questions →</b></div>';
+courseTile.onclick=()=>show('pct3CourseStudyPage');
+for(const t of page.querySelectorAll('[data-md-ped-bank]'))t.onclick=()=>select(t.dataset.mdPedBank);
 size.onchange=filter.onchange=refresh;
 startButton.onclick=()=>{
  const selection=build(active,size.value,filter.value),n=selection.length;
