@@ -1,0 +1,237 @@
+{
+  "review": {
+    "1": [
+      "PCT3-GER-R001",
+      "PCT3-GER-R002",
+      "PCT3-GER-R003",
+      "PCT3-GER-R004",
+      "PCT3-GER-R005"
+    ],
+    "2": [
+      "PCT3-GER-R006",
+      "PCT3-GER-R007",
+      "PCT3-GER-R008",
+      "PCT3-GER-R009",
+      "PCT3-GER-R010"
+    ],
+    "3": [
+      "PCT3-GER-R011",
+      "PCT3-GER-R012",
+      "PCT3-GER-R013",
+      "PCT3-GER-R014",
+      "PCT3-GER-R015"
+    ],
+    "4": [
+      "PCT3-GER-R016",
+      "PCT3-GER-R017",
+      "PCT3-GER-R018",
+      "PCT3-GER-R019",
+      "PCT3-GER-R020"
+    ],
+    "5": [
+      "PCT3-GER-R021",
+      "PCT3-GER-R022",
+      "PCT3-GER-R023",
+      "PCT3-GER-R024",
+      "PCT3-GER-R025"
+    ],
+    "6": [
+      "PCT3-GER-R026",
+      "PCT3-GER-R027",
+      "PCT3-GER-R028",
+      "PCT3-GER-R029",
+      "PCT3-GER-R030"
+    ],
+    "7": [
+      "PCT3-GER-R031",
+      "PCT3-GER-R032",
+      "PCT3-GER-R033",
+      "PCT3-GER-R034",
+      "PCT3-GER-R035"
+    ],
+    "8": [
+      "PCT3-GER-R036",
+      "PCT3-GER-R037",
+      "PCT3-GER-R038",
+      "PCT3-GER-R039",
+      "PCT3-GER-R040"
+    ],
+    "9": [
+      "PCT3-GER-R041",
+      "PCT3-GER-R042",
+      "PCT3-GER-R043",
+      "PCT3-GER-R044",
+      "PCT3-GER-R045"
+    ],
+    "10": [
+      "PCT3-GER-R046",
+      "PCT3-GER-R047",
+      "PCT3-GER-R048",
+      "PCT3-GER-R049",
+      "PCT3-GER-R050"
+    ],
+    "11": [
+      "PCT3-GER-R051",
+      "PCT3-GER-R052",
+      "PCT3-GER-R053",
+      "PCT3-GER-R054",
+      "PCT3-GER-R055"
+    ],
+    "12": [
+      "PCT3-GER-R056",
+      "PCT3-GER-R057",
+      "PCT3-GER-R058",
+      "PCT3-GER-R059",
+      "PCT3-GER-R060"
+    ],
+    "13": [
+      "PCT3-GER-R061",
+      "PCT3-GER-R062",
+      "PCT3-GER-R063",
+      "PCT3-GER-R064",
+      "PCT3-GER-R065"
+    ],
+    "14": [
+      "PCT3-GER-R066",
+      "PCT3-GER-R067",
+      "PCT3-GER-R068",
+      "PCT3-GER-R069",
+      "PCT3-GER-R070"
+    ],
+    "15": [
+      "PCT3-GER-R071",
+      "PCT3-GER-R072",
+      "PCT3-GER-R073",
+      "PCT3-GER-R074",
+      "PCT3-GER-R075"
+    ],
+    "16": [
+      "PCT3-GER-R076",
+      "PCT3-GER-R077",
+      "PCT3-GER-R078",
+      "PCT3-GER-R079",
+      "PCT3-GER-R080"
+    ],
+    "17": [
+      "PCT3-GER-R081",
+      "PCT3-GER-R082",
+      "PCT3-GER-R083",
+      "PCT3-GER-R084",
+      "PCT3-GER-R085"
+    ],
+    "18": [
+      "PCT3-GER-R086",
+      "PCT3-GER-R087",
+      "PCT3-GER-R088",
+      "PCT3-GER-R089",
+      "PCT3-GER-R090"
+    ],
+    "19": [
+      "PCT3-GER-R091",
+      "PCT3-GER-R092",
+      "PCT3-GER-R093",
+      "PCT3-GER-R094",
+      "PCT3-GER-R095"
+    ],
+    "20": [
+      "PCT3-GER-R096",
+      "PCT3-GER-R097",
+      "PCT3-GER-R098",
+      "PCT3-GER-R099",
+      "PCT3-GER-R100"
+    ],
+    "21": [
+      "PCT3-GER-R101",
+      "PCT3-GER-R102",
+      "PCT3-GER-R103",
+      "PCT3-GER-R104",
+      "PCT3-GER-R105"
+    ],
+    "22": [
+      "PCT3-GER-R106",
+      "PCT3-GER-R107",
+      "PCT3-GER-R108",
+      "PCT3-GER-R109",
+      "PCT3-GER-R110"
+    ],
+    "23": [
+      "PCT3-GER-R111",
+      "PCT3-GER-R112",
+      "PCT3-GER-R113",
+      "PCT3-GER-R114",
+      "PCT3-GER-R115"
+    ],
+    "24": [
+      "PCT3-GER-R116",
+      "PCT3-GER-R117",
+      "PCT3-GER-R118",
+      "PCT3-GER-R119",
+      "PCT3-GER-R120"
+    ],
+    "25": [
+      "PCT3-GER-R121",
+      "PCT3-GER-R122",
+      "PCT3-GER-R123",
+      "PCT3-GER-R124",
+      "PCT3-GER-R125"
+    ]
+  },
+  "highYieldIDs": [
+    "PCT3-GER-R001",
+    "PCT3-GER-R002",
+    "PCT3-GER-R006",
+    "PCT3-GER-R007",
+    "PCT3-GER-R011",
+    "PCT3-GER-R012",
+    "PCT3-GER-R016",
+    "PCT3-GER-R021",
+    "PCT3-GER-R022",
+    "PCT3-GER-R026",
+    "PCT3-GER-R027",
+    "PCT3-GER-R031",
+    "PCT3-GER-R036",
+    "PCT3-GER-R037",
+    "PCT3-GER-R041",
+    "PCT3-GER-R042",
+    "PCT3-GER-R046",
+    "PCT3-GER-R047",
+    "PCT3-GER-R051",
+    "PCT3-GER-R056",
+    "PCT3-GER-R061",
+    "PCT3-GER-R066",
+    "PCT3-GER-R071",
+    "PCT3-GER-R072",
+    "PCT3-GER-R076",
+    "PCT3-GER-R077",
+    "PCT3-GER-R081",
+    "PCT3-GER-R082",
+    "PCT3-GER-R086",
+    "PCT3-GER-R091",
+    "PCT3-GER-R096",
+    "PCT3-GER-R097",
+    "PCT3-GER-R101",
+    "PCT3-GER-R106",
+    "PCT3-GER-R111",
+    "PCT3-GER-R112",
+    "PCT3-GER-R116",
+    "PCT3-GER-R117",
+    "PCT3-GER-R121",
+    "PCT3-GER-R122",
+    "PCT3-GER-L001",
+    "PCT3-GER-L004",
+    "PCT3-GER-L006",
+    "PCT3-GER-L021",
+    "PCT3-GER-L026",
+    "PCT3-GER-L032",
+    "PCT3-GER-L038",
+    "PCT3-GER-L042",
+    "PCT3-GER-L047",
+    "PCT3-GER-L049"
+  ],
+  "lectureItems": 50,
+  "mockScored": 28,
+  "mockFlagged": [
+    "11",
+    "17"
+  ]
+}
