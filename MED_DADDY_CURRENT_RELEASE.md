@@ -1,8 +1,15 @@
 # Med Daddy — Current release and source-deck inventory
-Updated: 2026-12-01
-**Current repository version:** v9.11.63
+Updated: 2026-12-30
+**Current repository version:** v9.11.68
 **Repository:** MedDaddy/meddaddystudyapp (main)
-**Current priority:** Next-cohort Field Mode, medication safety, PCT II and A&P II audit
+**Current priority:** PCT III Unit 3 Geriatrics · exam preparation
+
+## v9.11.68 — PCT III Geriatrics, Special Needs & Chronic Care
+- Native Unit 3 tile added to existing PCT III course. 175 authored questions: 125 review (5 per each of the 25 numbered instructor prompts), 50 additional targeted lecture and directive application questions. High-Yield 50 is a curated subset, not extra questions. All 175 include one explanation and 3 option-specific rationales. Answer positions A45/B44/C43/D43.
+- Original Moodle practice: 30 items preserved in their source wording and options. 28 scored in original sequence; Q11 and Q17 separately flagged with original keys and notes. No score metadata from the uploaded attempt included.
+- Sources: Geriatrics Review.docx.pdf; Chapters 45, 47, 48; Moodle practice(1).txt; Ontario ALS PCS 5.4 and BLS PCS 3.4, August 2026 Companion. Scope-specific trach/dialysis links included. No textbook or every-bullet/embedded-prompt coverage claimed.
+- Local JS syntax, normalized stem/key-echo, balance, review coverage and simulated existing-engine registration and launch counts (50/75/100/175, review 125, lecture/high 50, mock 28) passed. Simulation is not the live engine; real browser verification pending. No existing course content, storage keys or automatic update mechanism changed.
+- Review map: audits/PCT3_GERIATRICS_COVERAGE_v9.11.68.json.
 
 ## v9.11.63 — Next-cohort priority audit, first repair pass
 - Directive-specific medication navigation replaces unsafe drug-only dose shortcut; official links and education-only scope notice. Medication exam exact counts and category filter. Repaired A&P 149/150 gate issue and calcium wording. See audits/NEXT_COHORT_PRIORITY_AUDIT_v9.11.63.md. Full clinical and browser validation outstanding.
